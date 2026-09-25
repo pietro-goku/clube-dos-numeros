@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15133d" />
+    <meta name="description" content="Explore os oito planetas do Sistema Solar em um atlas colorido e fácil de entender." />
+    <title>Atlas dos Planetas — Clube dos Números</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; background: #11102d; color: #fffaf5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at 87% 4%, #503a9a 0, transparent 30rem), radial-gradient(circle at 4% 82%, #124d79 0, transparent 34rem), #11102d; }
+      button, a { font: inherit; }
+      a { color: inherit; }
+      button:focus-visible, a:focus-visible { outline: 3px solid #ffe66e; outline-offset: 4px; }
+      .page { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+      header { min-height: 85px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid #ffffff29; }
+      .brand { font-size: 1rem; font-weight: 900; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #fff2b8; color: #23165a; font-size: 1.3rem; line-height: 1; transform: rotate(-10deg); }
+      .header-note { color: #ffde79; font-size: .92rem; font-weight: 800; text-align: right; text-underline-offset: 4px; }
+      .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 20px; }
+      main { padding: 43px 0 30px; }
+      .eyebrow { margin: 0 0 11px; color: #ffde79; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+      h1 { margin: 0; font-size: clamp(2.6rem, 5.5vw, 5.4rem); letter-spacing: -.055em; line-height: 1.04; max-width: 1000px; }
+      h1 span { color: #ffbd77; }
+      .intro { font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.55; margin: 17px 0 29px; color: #dad8ee; max-width: 670px; }
+      .selector-label { color: #ffeed3; font-size: .95rem; font-weight: 700; margin: 0 0 12px; }
+      .planet-nav { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 9px; margin-bottom: 20px; }
+      .planet-tab { cursor: pointer; min-height: 79px; border: 1px solid #ffffff29; border-radius: 15px; background: #ffffff10; color: #ece9ff; text-align: left; padding: 13px 11px; display: flex; flex-direction: column; justify-content: space-between; transition: background .2s, border-color .2s, transform .2s; }
+      .planet-tab:hover { background: #ffffff21; transform: translateY(-2px); }
+      .planet-tab[aria-pressed="true"] { background: color-mix(in srgb, var(--planet-color) 24%, #211b49); border-color: var(--planet-color); color: white; box-shadow: inset 0 3px var(--planet-color); }
+      .planet-number { color: var(--planet-color); font-weight: 800; font-size: .84rem; }
+      .planet-name { font-size: .97rem; font-weight: 800; }
+      .explorer { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(330px, .88fr); gap: 18px; align-items: stretch; }
+      .scene { min-height: 420px; position: relative; border-radius: 26px; overflow: hidden; background: radial-gradient(circle at 42% 42%, #473574, #13112f 74%); border: 1px solid #ffffff2d; }
+      .scene img { display: block; width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center; }
+      .scene-caption { position: absolute; bottom: 16px; left: 16px; background: #17152aca; backdrop-filter: blur(8px); padding: 9px 12px; border-radius: 10px; font-size: .8rem; color: #e5e1ff; }
+      .detail { border-radius: 26px; padding: clamp(24px, 3vw, 40px); background: #f9f3e8; color: #242041; display: flex; flex-direction: column; border-top: 8px solid var(--active-color, #77cfff); box-shadow: 0 22px 45px #09071d44; }
+      .detail .position { font-size: .84rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; color: #706693; }
+      .detail h2 { font-size: clamp(2.5rem, 4vw, 4.2rem); line-height: 1.08; letter-spacing: -.06em; margin: 11px 0 7px; }
+      .type { display: inline-flex; align-self: flex-start; background: #eae2d8; border-radius: 100px; padding: 8px 13px; font-weight: 800; font-size: .875rem; margin: 8px 0 23px; }
+      .description { font-size: 1.12rem; line-height: 1.52; margin: 0 0 23px; }
+      .fact { margin-top: auto; border-top: 1px solid #c6bbd1; padding-top: 20px; }
+      .fact strong { color: #6952a0; font-size: .83rem; text-transform: uppercase; letter-spacing: .1em; }
+      .fact p { margin: 8px 0 0; font-size: 1.04rem; line-height: 1.48; }
+      .below { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin: 24px 0 46px; color: #cfcae6; font-size: .92rem; line-height: 1.55; }
+      .below p { margin: 0; max-width: 610px; }
+      .below a { color: #ffde79; text-underline-offset: 3px; white-space: nowrap; }
+      footer { border-top: 1px solid #ffffff29; color: #aaa4c8; padding: 20px 0 35px; font-size: .83rem; }
+      @media (max-width: 1020px) { .planet-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .explorer { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 720px) { .page { width: min(100% - 28px, 600px); } header { min-height: 70px; } .header-note { font-size: .75rem; } main { padding-top: 29px; } .intro { margin-bottom: 25px; } .planet-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; } .planet-tab { min-height: 58px; padding: 8px 11px; } .planet-name { font-size: .9rem; } .explorer { grid-template-columns: 1fr; } .scene, .scene img { min-height: 240px; } .scene { aspect-ratio: 16 / 9; } .scene img { height: 100%; } .detail { min-height: 340px; } .below { flex-direction: column; gap: 10px; } }
+      @media (prefers-reduced-motion: reduce) { .planet-tab { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="#inicio" aria-label="Atlas dos Planetas, início"><span class="brand-mark" aria-hidden="true">✦</span> ATLAS DOS PLANETAS</a>
+        <nav class="header-actions" aria-label="Outras atividades"><a class="header-note" href="../">← Clube dos Números</a><a class="header-note" href="../jogo/">Jogo dos planetas ↗</a></nav>
+      </header>
+      <main id="inicio">
+        <p class="eyebrow">Conheça nossa vizinhança cósmica</p>
+        <h1>Oito mundos. <span>Infinitas descobertas.</span></h1>
+        <p class="intro">Escolha um planeta e descubra o que o torna especial. Comece pelo mais próximo do Sol ou viaje até Netuno.</p>
+        <p class="selector-label" id="select-label">Escolha um planeta</p>
+        <nav class="planet-nav" aria-labelledby="select-label" id="planet-nav"></nav>
+        <section class="explorer" aria-label="Explorador dos planetas">
+          <div class="scene">
+            <img src="../assets/sistema-solar.webp" alt="Ilustração artística com os oito planetas do Sistema Solar" width="1400" height="950" />
+            <span class="scene-caption">Ilustração artística · tamanhos e distâncias fora de escala</span>
+          </div>
+          <article class="detail" id="detail" aria-live="polite" aria-atomic="true">
+            <div class="position" id="planet-position"></div>
+            <h2 id="planet-title"></h2>
+            <span class="type" id="planet-type"></span>
+            <p class="description" id="planet-description"></p>
+            <div class="fact"><strong>Você sabia?</strong><p id="planet-fact"></p></div>
+          </article>
+        </section>
+        <div class="below">
+          <p><strong>E Plutão?</strong> Ele é classificado como planeta anão. Por isso, nosso passeio apresenta os oito planetas do Sistema Solar.</p>
+          <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener noreferrer">Saiba mais na NASA ↗</a>
+        </div>
+      </main>
+      <footer>Conteúdo educativo baseado nas informações da NASA Science. Ilustrações artísticas não representam medidas reais.</footer>
+    </div>
+    <script>
+      const planets = [
+        { name: 'Mercúrio', type: 'Planeta rochoso', description: 'O menor planeta do Sistema Solar fica mais perto do Sol. Sua superfície tem muitas crateras, como a da Lua.', fact: 'Mesmo tão perto do Sol, Mercúrio não é o planeta mais quente.', color: '#b6c3df' },
+        { name: 'Vênus', type: 'Planeta rochoso', description: 'Coberto por nuvens espessas, Vênus retém muito calor em sua atmosfera.', fact: 'Vênus é o planeta mais quente do Sistema Solar.', color: '#f5b570' },
+        { name: 'Terra', type: 'Planeta rochoso', description: 'Nossa casa tem oceanos de água líquida na superfície e é o único mundo onde conhecemos vida.', fact: 'Vista do espaço, a Terra parece azul por causa de seus oceanos.', color: '#77cfff' },
+        { name: 'Marte', type: 'Planeta rochoso', description: 'Marte é um mundo frio e desértico que recebe a visita de robôs exploradores.', fact: 'A poeira rica em óxidos de ferro ajuda a dar ao planeta sua cor avermelhada.', color: '#ff927d' },
+        { name: 'Júpiter', type: 'Gigante gasoso', description: 'O maior planeta do Sistema Solar tem nuvens em faixas e tempestades enormes.', fact: 'A Grande Mancha Vermelha é uma tempestade observada há séculos.', color: '#f1c098' },
+        { name: 'Saturno', type: 'Gigante gasoso', description: 'Seus anéis brilhantes, feitos principalmente de pedaços de gelo e rocha, são sua marca mais conhecida.', fact: 'Saturno não é o único planeta com anéis, mas os seus são os mais impressionantes.', color: '#f7da8d' },
+        { name: 'Urano', type: 'Gigante de gelo', description: 'Este planeta azul-esverdeado gira quase de lado em comparação com os outros.', fact: 'Por causa dessa inclinação, suas estações são muito diferentes das nossas.', color: '#91dfe3' },
+        { name: 'Netuno', type: 'Gigante de gelo', description: 'O planeta mais distante do Sol é escuro, frio e tem ventos muito intensos.', fact: 'Netuno foi o primeiro planeta descoberto por meio de cálculos matemáticos.', color: '#809fff' }
+      ];
+      const nav = document.getElementById('planet-nav');
+      const position = document.getElementById('planet-position');
+      const title = document.getElementById('planet-title');
+      const type = document.getElementById('planet-type');
+      const description = document.getElementById('planet-description');
+      const fact = document.getElementById('planet-fact');
+      const detail = document.getElementById('detail');
+      function selectPlanet(index) {
+        const planet = planets[index];
+        position.textContent = String(index + 1).padStart(2, '0') + ' / 08 · a partir do Sol';
+        title.textContent = planet.name;
+        type.textContent = planet.type;
+        description.textContent = planet.description;
+        fact.textContent = planet.fact;
+        detail.style.setProperty('--active-color', planet.color);
+        [...nav.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      }
+      planets.forEach((planet, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'planet-tab';
+        button.style.setProperty('--planet-color', planet.color);
+        button.innerHTML = '<span class="planet-number">' + String(index + 1).padStart(2, '0') + '</span><span class="planet-name">' + planet.name + '</span>';
+        button.addEventListener('click', () => selectPlanet(index));
+        nav.append(button);
+      });
+      selectPlanet(2);
+    </script>
+  </body>
+</html>

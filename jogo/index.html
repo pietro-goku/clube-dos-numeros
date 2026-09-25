@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15133d">
+  <meta name="description" content="Salte entre plataformas espaciais, recolha símbolos numéricos e resolva contas nos oito planetas.">
+  <title>Órbita dos Números — Clube dos Números</title>
+  <style>
+    :root{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;color:#fffaf6;background:#101026}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(circle at 88% 8%,#35407b 0,transparent 34rem),radial-gradient(circle at 8% 85%,#203b61 0,transparent 38rem),#101026}
+    button,a{font:inherit}button{cursor:pointer}a{color:inherit}
+    button:focus-visible,a:focus-visible{outline:3px solid #ffe080;outline-offset:4px}
+    .wrap{width:min(1370px,calc(100% - 32px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;border-bottom:1px solid #ffffff2a}
+    .brand{text-decoration:none;font-weight:900;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+    .mark{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:#ffe078;color:#21234b;font-size:24px}
+    header nav{display:flex;flex-wrap:wrap;gap:10px 20px}
+    header nav a{font-weight:800;text-underline-offset:4px;font-size:.92rem}
+    main{padding:24px 0 36px}
+    .heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+    .heading p{margin:0 0 5px;color:#b5d4fa;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+    h1{margin:0;font-size:clamp(2rem,4.4vw,3.5rem);letter-spacing:-.04em;line-height:1.08}
+    .hint{max-width:440px;color:#d0d1ea;line-height:1.5;margin:0;font-size:1rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:16px;align-items:start}
+    .frame{position:relative;overflow:hidden;border:2px solid #8482c7;border-radius:22px;background:#111535;box-shadow:0 22px 60px #05071675}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#121536}
+    .game-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0d133abf;padding:18px;backdrop-filter:blur(4px)}
+    .game-overlay[hidden]{display:none}
+    .panel{width:min(420px,100%);padding:25px;border:1px solid #b9aafc;border-radius:23px;background:#f8f1e9;color:#222044;text-align:center;box-shadow:0 24px 60px #0009}
+    .panel .badge{font-size:2rem;display:block;line-height:1.1;margin-bottom:8px}
+    .panel h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 10px;line-height:1.12}
+    .panel p{margin:0 0 16px;line-height:1.45}
+    .panel .message{color:#4c368b;font-weight:800;min-height:1.5em}
+    .primary,.choice{border:0;border-radius:14px;min-height:48px;padding:10px 18px;background:#5f40d7;color:white;font-weight:900}
+    .primary:hover,.choice:hover{background:#472caf}
+    .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .answers[hidden]{display:none}
+    .choice{font-size:1.3rem}
+    .touch{display:flex;justify-content:space-between;gap:12px;margin-top:12px;touch-action:none}
+    .touch-group{display:flex;gap:9px}
+    .touch button{width:67px;height:59px;border:1px solid #8685cb;border-radius:17px;background:#272858;color:#fff;font-size:1.4rem;font-weight:900;user-select:none;touch-action:none}
+    .touch button:active,.touch button.pressed{background:#5f40d7}
+    .sidebar{background:#f7f0e8;color:#252242;border-radius:22px;padding:22px;box-shadow:0 18px 45px #03051548}
+    .eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.12em;color:#6145b4;text-transform:uppercase;margin:0 0 6px}
+    .sidebar h2{margin:0;font-size:1.75rem;line-height:1.1}
+    .formula{font-size:2.1rem;font-weight:900;letter-spacing:-.05em;margin:14px 0;padding:12px 0;border-block:1px solid #cfc4df}
+    .sidebar p{line-height:1.48}
+    .progress{font-weight:900;color:#4b348f}
+    .status{min-height:2.8em;font-weight:700;color:#563d91}
+    .restart{width:100%;padding:11px;border:1px solid #9887c9;border-radius:12px;background:white;color:#382777;font-weight:800}
+    .worlds{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+    .worlds button{min-height:37px;border-radius:10px;border:1px solid #baaeda;background:white;color:#302a51;font-weight:800}
+    .worlds button.current{background:#4f3aab;border-color:#4f3aab;color:#fff}
+    .worlds button:disabled{color:#8b849d;background:#ede9ed;cursor:not-allowed}
+    .worlds small{display:block;margin-top:2px;font-size:.69rem;line-height:1.15}
+    .fact{border-top:1px solid #ccc0da;padding-top:12px;font-size:.9rem;margin-bottom:0}
+    .instructions{color:#bbbce0;font-size:.88rem;line-height:1.55;margin:12px 2px 0}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.sidebar .formula{margin:0}.worlds{grid-column:1/-1;margin-top:0}.fact{grid-column:1/-1}}
+    @media(max-width:680px){header{padding-block:10px;flex-wrap:wrap}header nav{width:100%;justify-content:space-between}.heading{display:block}.hint{margin-top:10px}.sidebar{display:block}.sidebar .formula{margin:13px 0}.frame{border-radius:15px}.game-overlay{padding:8px}.panel{padding:13px;border-radius:13px}.panel h2{font-size:1.22rem}.panel p{font-size:.86rem;margin-bottom:9px}.panel .badge{font-size:1.35rem}.choice{font-size:1rem;min-height:40px}.touch button{width:66px;height:56px}.worlds{grid-template-columns:repeat(4,1fr)}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">✦</span> CLUBE DOS NÚMEROS</a>
+      <nav aria-label="Outras atividades"><a href="../">Multiplicação</a><a href="../planetas/">Atlas dos Planetas</a></nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div><p>Aventura espacial original</p><h1>Órbita dos Números</h1></div>
+        <p class="hint">Atravesse oito planetas, recolha símbolos numéricos e resolva cada conta para seguir viagem.</p>
+      </div>
+      <div class="layout">
+        <div>
+          <div class="frame">
+            <canvas id="stage" width="960" height="540" role="img" aria-label="Jogo de plataforma espacial. Use as teclas ou os controles na tela.">Seu navegador precisa aceitar Canvas para jogar.</canvas>
+            <div class="game-overlay" id="overlay">
+              <div class="panel">
+                <span class="badge" aria-hidden="true">✦</span>
+                <h2 id="overlay-title">Sua nave está pronta!</h2>
+                <p id="overlay-text">Corra, salte sobre as passagens e recolha pelo menos três símbolos antes do portal.</p>
+                <p class="message" id="overlay-message" role="status"></p>
+                <div class="answers" id="answers" hidden></div>
+                <button class="primary" id="overlay-button" type="button">Começar aventura</button>
+              </div>
+            </div>
+          </div>
+          <div class="touch" aria-label="Controles por toque">
+            <div class="touch-group"><button type="button" data-control="left" aria-label="Mover para a esquerda">←</button><button type="button" data-control="right" aria-label="Mover para a direita">→</button></div>
+            <button type="button" data-control="jump" aria-label="Saltar">↑ <span class="sr-only">Saltar</span></button>
+          </div>
+          <p class="instructions">Teclado: ← → ou A/D para mover; Espaço, ↑ ou W para saltar. No celular, use os botões acima. Ao cair, você volta à última área segura.</p>
+        </div>
+        <aside class="sidebar" aria-label="Missão atual">
+          <div><p class="eyebrow" id="world-counter">Planeta 1 de 8</p><h2 id="world-name">Mercúrio</h2></div>
+          <div class="formula" id="formula">2 × 3 = ?</div>
+          <div><p class="progress" id="progress">Símbolos: 0 / 3</p><p class="status" id="status" role="status">Encontre os símbolos brilhantes.</p><button class="restart" id="restart" type="button">Recomeçar este planeta</button></div>
+          <div class="worlds" id="worlds" aria-label="Escolher planeta desbloqueado"></div>
+          <p class="fact"><strong>Você sabia?</strong> <span id="planet-fact"></span></p>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    "use strict";
+    const W=960,H=540,WORLD=2200,FLOOR=455,PLAYER_W=36,PLAYER_H=44;
+    const missions=[
+      {name:"Mercúrio",short:"Mer",color:"#aec3df",sky:"#28375e",g:1170,question:"2 × 3 = ?",answer:6,choices:[5,6,8],fact:"Mercúrio é o planeta mais próximo do Sol."},
+      {name:"Vênus",short:"Vên",color:"#ffbe81",sky:"#573d62",g:1230,question:"12 ÷ 3 = ?",answer:4,choices:[3,4,6],fact:"Vênus é o planeta mais quente do Sistema Solar."},
+      {name:"Terra",short:"Ter",color:"#72d4ea",sky:"#23527b",g:1290,question:"4 × 5 = ?",answer:20,choices:[18,20,25],fact:"A Terra tem oceanos de água líquida na superfície."},
+      {name:"Marte",short:"Mar",color:"#ff907e",sky:"#573b59",g:1110,question:"18 ÷ 3 = ?",answer:6,choices:[6,7,9],fact:"A poeira rica em ferro ajuda a dar a Marte sua cor avermelhada."},
+      {name:"Júpiter",short:"Júp",color:"#edc198",sky:"#47466d",g:1250,question:"7 × 6 = ?",answer:42,choices:[36,42,48],fact:"Júpiter é o maior planeta do Sistema Solar."},
+      {name:"Saturno",short:"Sat",color:"#f7d886",sky:"#504269",g:1160,question:"32 ÷ 4 = ?",answer:8,choices:[6,8,9],fact:"Os anéis de Saturno contêm pedaços de gelo e rocha."},
+      {name:"Urano",short:"Ura",color:"#91e0df",sky:"#25516c",g:1090,question:"9 × 5 = ?",answer:45,choices:[40,45,54],fact:"Urano gira quase de lado em comparação com os outros planetas."},
+      {name:"Netuno",short:"Net",color:"#8aa6ff",sky:"#273f7a",g:1180,question:"56 ÷ 7 = ?",answer:8,choices:[7,8,9],fact:"Netuno é o planeta mais distante do Sol."}
+    ];
+    const ground=[[0,360],[480,760],[900,1180],[1340,1600],[1740,WORLD]].map(([x,end])=>({x,w:end-x,y:FLOOR,h:H-FLOOR}));
+    const ledges=[{x:318,w:190,y:372},{x:770,w:180,y:357},{x:1180,w:180,y:370},{x:1590,w:190,y:357}];
+    const tokenPoints=[{x:210,y:386},{x:414,y:322},{x:1020,y:386},{x:1440,y:385},{x:1830,y:386}];
+    const checkpoints=[50,510,930,1380,1780];
+    const stars=Array.from({length:90},(_,i)=>({x:(i*307+131)%WORLD,y:(i*127+67)%320,r:i%6===0?2:1}));
+    const canvas=document.getElementById("stage"),ctx=canvas.getContext("2d");
+    const overlay=document.getElementById("overlay"),overlayTitle=document.getElementById("overlay-title"),overlayText=document.getElementById("overlay-text"),overlayMessage=document.getElementById("overlay-message"),overlayButton=document.getElementById("overlay-button"),answers=document.getElementById("answers");
+    const worldName=document.getElementById("world-name"),worldCounter=document.getElementById("world-counter"),formula=document.getElementById("formula"),progress=document.getElementById("progress"),status=document.getElementById("status"),planetFact=document.getElementById("planet-fact"),worlds=document.getElementById("worlds");
+    const keys={left:false,right:false,jump:false};
+    let level=0,unlocked=0,mode="ready",camera=0,tick=0,last=0,collected=[],player,checkpoint=50,jumpQueued=false,noticeUntil=0;
+    try{unlocked=Math.min(7,Math.max(0,Number(localStorage.getItem("orbita-numeros-desbloqueados")||0)||0))}catch{}
+    function save(){try{localStorage.setItem("orbita-numeros-desbloqueados",String(unlocked))}catch{}}
+    function showPanel(title,text,button,action){overlay.hidden=false;overlayTitle.textContent=title;overlayText.textContent=text;overlayMessage.textContent="";answers.hidden=true;answers.replaceChildren();overlayButton.hidden=!button;overlayButton.textContent=button||"";overlayButton.onclick=action||null}
+    function setStatus(message,seconds=0){status.textContent=message;noticeUntil=seconds?performance.now()+seconds*1000:0}
+    function updateHUD(){
+      const m=missions[level];worldName.textContent=m.name;worldCounter.textContent="Planeta "+(level+1)+" de 8";formula.textContent=m.question;planetFact.textContent=m.fact;
+      progress.textContent="Símbolos: "+collected.filter(Boolean).length+" / 3";
+      worlds.replaceChildren();
+      missions.forEach((item,index)=>{
+        const button=document.createElement("button");button.type="button";button.textContent=String(index+1);const small=document.createElement("small");small.textContent=item.short;button.append(small);
+        button.disabled=index>unlocked;button.className=index===level?"current":"";button.setAttribute("aria-label",item.name+(index>unlocked?", bloqueado":""));
+        if(index<=unlocked)button.onclick=()=>load(index);
+        worlds.append(button);
+      });
+    }
+    function load(index){
+      level=index;collected=tokenPoints.map(()=>false);checkpoint=50;camera=0;player={x:50,y:FLOOR-PLAYER_H,vx:0,vy:0,onGround:true};jumpQueued=false;
+      keys.left=keys.right=keys.jump=false;updateHUD();setStatus("Encontre três símbolos brilhantes.");
+      mode="ready";showPanel("Destino: "+missions[level].name,"Recolha pelo menos três símbolos numéricos e alcance o portal para responder à conta.","Iniciar planeta",start);
+    }
+    function start(){mode="playing";overlay.hidden=true;setStatus("Atravesse as plataformas e procure os símbolos.")}
+    function respawn(){player.x=checkpoint;player.y=FLOOR-PLAYER_H;player.vx=0;player.vy=0;player.onGround=true;setStatus("Tudo bem! Tente outra rota.",2)}
+    function question(){
+      mode="question";overlay.hidden=false;overlayTitle.textContent="Portal de "+missions[level].name;overlayText.textContent="Resolva para abrir a próxima órbita: "+missions[level].question;overlayMessage.textContent="";
+      overlayButton.hidden=true;answers.hidden=false;answers.replaceChildren();
+      missions[level].choices.forEach(value=>{
+        const b=document.createElement("button");b.className="choice";b.type="button";b.textContent=String(value);b.onclick=()=>{
+          if(value!==missions[level].answer){overlayMessage.textContent="Quase! Tente outra resposta.";return}
+          overlayMessage.textContent="Correto! A rota está aberta.";
+          answers.hidden=true;
+          if(level===missions.length-1){
+            mode="finished";overlayTitle.textContent="Você explorou os oito planetas!";overlayText.textContent="Parabéns pelas contas e pela viagem espacial.";overlayButton.hidden=false;overlayButton.textContent="Jogar novamente";overlayButton.onclick=()=>load(0);
+          }else{
+            unlocked=Math.max(unlocked,level+1);save();updateHUD();overlayButton.hidden=false;overlayButton.textContent="Próximo planeta: "+missions[level+1].name;overlayButton.onclick=()=>load(level+1);
+          }
+        };answers.append(b)
+      });
+      answers.querySelector("button")?.focus();
+    }
+    function update(dt){
+      if(mode!=="playing")return;
+      const direction=Number(keys.right)-Number(keys.left);player.vx=direction*285;player.x=Math.max(0,Math.min(WORLD-PLAYER_W,player.x+player.vx*dt));
+      if(jumpQueued&&player.onGround){player.vy=-590;player.onGround=false;jumpQueued=false}
+      const oldBottom=player.y+PLAYER_H;
+      player.vy=Math.min(player.vy+missions[level].g*dt,1000);player.y+=player.vy*dt;player.onGround=false;
+      if(player.vy>=0){
+        for(const surface of [...ground,...ledges]){
+          if(player.x+PLAYER_W>surface.x+5&&player.x<surface.x+surface.w-5&&oldBottom<=surface.y+8&&player.y+PLAYER_H>=surface.y){
+            player.y=surface.y-PLAYER_H;player.vy=0;player.onGround=true;break
+          }
+        }
+      }
+      if(player.y>H+75)respawn();
+      checkpoints.forEach(x=>{if(player.x>=x&&x>checkpoint)checkpoint=x});
+      tokenPoints.forEach((point,i)=>{
+        if(!collected[i]&&Math.hypot(player.x+PLAYER_W/2-point.x,player.y+PLAYER_H/2-point.y)<43){
+          collected[i]=true;progress.textContent="Símbolos: "+collected.filter(Boolean).length+" / 3";
+          setStatus(collected.filter(Boolean).length>=3?"Portal energizado! Siga para a direita.":"Símbolo encontrado!",2)
+        }
+      });
+      if(player.x>2010){
+        if(collected.filter(Boolean).length>=3)question();
+        else{player.x=1980;setStatus("Recolha pelo menos três símbolos antes do portal.",2)}
+      }
+      if(noticeUntil&&performance.now()>noticeUntil){noticeUntil=0;setStatus(collected.filter(Boolean).length>=3?"Siga para o portal à direita.":"Encontre três símbolos brilhantes.")}
+      camera=Math.max(0,Math.min(WORLD-W,player.x-W*.34))
+    }
+    function polygon(points,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill()}
+    function draw(t){
+      tick=t/1000;const m=missions[level];
+      const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#111536");sky.addColorStop(.6,m.sky);sky.addColorStop(1,"#131a40");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+      ctx.save();ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(780-camera*.08,148,117,0,Math.PI*2);ctx.fillStyle=m.color;ctx.fill();ctx.restore();
+      stars.forEach(s=>{let x=s.x-camera*.25;if(x<-4||x>W+4)return;ctx.fillStyle=s.r===2?"#fff5d3":"#c9d9ff";ctx.globalAlpha=.55+(s.r===2?.18*Math.sin(tick*2+s.x):0);ctx.fillRect(x,s.y,s.r*2,s.r*2)});ctx.globalAlpha=1;
+      ctx.save();ctx.translate(-camera,0);
+      ctx.fillStyle="#ffffff15";for(let x=0;x<WORLD;x+=180){ctx.fillRect(x,355+Math.sin(x*.015)*15,80,2)}
+      for(const p of [...ground,...ledges]){
+        ctx.fillStyle="#292c61";ctx.fillRect(p.x,p.y,p.w,p.h);
+        ctx.fillStyle=m.color;ctx.fillRect(p.x,p.y,p.w,8);
+        ctx.fillStyle="#ffffff1a";for(let x=p.x+20;x<p.x+p.w-10;x+=38)polygon([[x,p.y+16],[x+10,p.y+16],[x+5,p.y+28]],"#ffffff28")
+      }
+      tokenPoints.forEach((point,i)=>{
+        if(collected[i])return;
+        const bob=Math.sin(tick*3+i)*5;
+        ctx.shadowColor="#ffe88c";ctx.shadowBlur=16;ctx.beginPath();ctx.arc(point.x,point.y+bob,19,0,Math.PI*2);ctx.fillStyle="#ffe48b";ctx.fill();ctx.shadowBlur=0;
+        ctx.fillStyle="#2c2854";ctx.font="900 20px Trebuchet MS";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),point.x,point.y+bob+1)
+      });
+      const portalOn=collected.filter(Boolean).length>=3;
+      ctx.strokeStyle=portalOn?"#ffe48b":"#8882ae";ctx.lineWidth=9;ctx.shadowColor=portalOn?"#ffe48b":"transparent";ctx.shadowBlur=portalOn?20:0;
+      ctx.beginPath();ctx.ellipse(2070,383,43,69,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;
+      ctx.fillStyle="#ffffff";ctx.font="800 17px Trebuchet MS";ctx.textAlign="center";ctx.fillText("PORTAL",2070,297);
+      ctx.fillStyle="#ffffff35";ctx.fillRect(player.x+6,player.y+PLAYER_H-2,PLAYER_W-12,5);
+      const x=player.x,y=player.y;
+      ctx.fillStyle="#ffd986";ctx.fillRect(x+12,y-8,12,8);
+      ctx.fillStyle="#f6f3e9";ctx.beginPath();ctx.roundRect(x,y,PLAYER_W,PLAYER_H,11);ctx.fill();
+      ctx.fillStyle=m.color;ctx.beginPath();ctx.roundRect(x+5,y+8,PLAYER_W-10,18,8);ctx.fill();
+      ctx.fillStyle="#1c2457";ctx.fillRect(x+11,y+15,4,4);ctx.fillRect(x+21,y+15,4,4);
+      ctx.fillStyle="#e0a0ff";ctx.fillRect(x+7,y+PLAYER_H-5,8,5);ctx.fillRect(x+21,y+PLAYER_H-5,8,5);
+      ctx.restore();
+      ctx.fillStyle="#101638a8";ctx.beginPath();ctx.roundRect(15,15,230,35,11);ctx.fill();
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="800 17px Trebuchet MS";ctx.fillText(m.name+" · "+collected.filter(Boolean).length+"/3 símbolos",28,32);
+    }
+    function loop(time){const dt=Math.min((time-last)/1000||0,.033);last=time;update(dt);draw(time);requestAnimationFrame(loop)}
+    document.addEventListener("keydown",e=>{
+      const k=e.key.toLowerCase();
+      if(["arrowleft","arrowright","arrowup"," ","a","d","w"].includes(k)&&mode==="playing")e.preventDefault();
+      if(k==="arrowleft"||k==="a")keys.left=true;
+      if(k==="arrowright"||k==="d")keys.right=true;
+      if((k==="arrowup"||k==="w"||k===" ")&&!e.repeat){keys.jump=true;jumpQueued=true}
+    });
+    document.addEventListener("keyup",e=>{const k=e.key.toLowerCase();if(k==="arrowleft"||k==="a")keys.left=false;if(k==="arrowright"||k==="d")keys.right=false;if(["arrowup","w"," "].includes(k)){keys.jump=false;jumpQueued=false}});
+    window.addEventListener("blur",()=>{keys.left=keys.right=keys.jump=false});
+    document.querySelectorAll("[data-control]").forEach(button=>{
+      const key=button.dataset.control;
+      button.addEventListener("pointerdown",e=>{e.preventDefault();button.setPointerCapture(e.pointerId);keys[key]=true;if(key==="jump")jumpQueued=true;button.classList.add("pressed")});
+      const stop=()=>{keys[key]=false;if(key==="jump")jumpQueued=false;button.classList.remove("pressed")};
+      button.addEventListener("pointerup",stop);button.addEventListener("pointercancel",stop);button.addEventListener("lostpointercapture",stop);
+    });
+    document.getElementById("restart").onclick=()=>load(level);
+    load(0);requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
