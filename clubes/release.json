@@ -1,0 +1,32 @@
+[
+  {
+    "file": "MGP-Clubes-1.2.apk",
+    "version": "1.2.0",
+    "package": "br.com.mgpapps.clubes",
+    "bytes": 1562740,
+    "sha256": "0fb22dbf179a573f066d8a4b5ec2d3a28a8f8586586f4413630c01b60446cb85",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-clubes-celular",
+    "acesso": "entrega manual"
+  },
+  {
+    "file": "MGP-Clubes-TV-1.2.apk",
+    "version": "1.2.0",
+    "package": "br.com.mgpapps.clubestv",
+    "bytes": 1562740,
+    "sha256": "157c1d6587781722a65a392b182bf5bc200d768c762c4e64e157eaa1a90966f8",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-clubes-tv",
+    "acesso": "entrega manual"
+  },
+  {
+    "file": "MGP-Clubes-1.2.aab",
+    "version": "1.2.0",
+    "package": "br.com.mgpapps.clubes",
+    "bytes": 1559267,
+    "sha256": "bc29b6132c6f95d369064e6873ed81bd0f38b7116b5253e667621bf931a57a28",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-clubes-aab",
+    "acesso": "administração"
+  }
+]
