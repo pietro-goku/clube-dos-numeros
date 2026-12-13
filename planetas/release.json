@@ -1,0 +1,32 @@
+[
+  {
+    "file": "MGP-Atlas-1.0.apk",
+    "version": "1.0.0",
+    "package": "br.com.mgpapps.atlas",
+    "bytes": 41560,
+    "sha256": "df3615a46e6e15e1ead7b43082380e3f9d6d8084f9e5103fdc74c6ba93f7c45d",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-atlas-celular",
+    "acesso": "entrega manual"
+  },
+  {
+    "file": "MGP-Atlas-TV-1.0.apk",
+    "version": "1.0.0",
+    "package": "br.com.mgpapps.atlastv",
+    "bytes": 41560,
+    "sha256": "30b623ed72d78c4e18dca11183a95b6598df5af8994bc5a8ddd77300379d70d8",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-atlas-tv",
+    "acesso": "entrega manual"
+  },
+  {
+    "file": "MGP-Atlas-1.0.aab",
+    "version": "1.0.0",
+    "package": "br.com.mgpapps.atlas",
+    "bytes": 35851,
+    "sha256": "4e85cb62ddb917cb9c2090da36915222d51db2630e9faa99cd56579a3bebef23",
+    "certificateSha256": "025ed96a4ec26ba08e699659d3892e68768b2a438a9e2bb9557f1c4804d9bceb",
+    "url": "https://mgpapps.com.br/baixar/mgp-atlas-aab",
+    "acesso": "administração"
+  }
+]
